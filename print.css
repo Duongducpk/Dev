@@ -1,0 +1,24 @@
+@media print {
+  body {
+    font-family: sans-serif;
+  }
+  .sidebar, .form-actions, .ghs-selection, .language-selector, .logo-uploader label, .logo-uploader input {
+    display: none;
+  }
+  .main-content {
+    width: 100%;
+    padding: 0;
+  }
+  #sds-form {
+    border: none;
+    box-shadow: none;
+  }
+  .sds-section textarea {
+    border: none;
+    resize: none;
+    min-height: 0;
+  }
+  .sds-section {
+    page-break-inside: avoid;
+  }
+}

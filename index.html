@@ -1,32 +1,94 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Calculator</title>
+    <title>SDS Generator</title>
     <link rel="stylesheet" type="text/css" href="style.css">
+    <link rel="stylesheet" type="text/css" href="print.css" media="print">
 </head>
 <body>
-    <div class="calculator">
-        <div class="display">
-            <input type="text" id="result" disabled>
+    <div class="container">
+        <div class="sidebar">
+            <h2>Saved SDS Documents</h2>
+            <input type="text" id="search" placeholder="Search...">
+            <ul id="sds-list">
+                <!-- Saved SDS documents will be listed here -->
+            </ul>
+            <button id="new-sds">Create New SDS</button>
         </div>
-        <div class="keys">
-            <button id="clear">C</button>
-            <button>/</button>
-            <button>*</button>
-            <button>7</button>
-            <button>8</button>
-            <button>9</button>
-            <button>-</button>
-            <button>4</button>
-            <button>5</button>
-            <button>6</button>
-            <button>+</button>
-            <button>1</button>
-            <button>2</button>
-            <button>3</button>
-            <button id="equal">=</button>
-            <button id="zero">0</button>
-            <button>.</button>
+        <div class="main-content">
+            <h1>Safety Data Sheet (SDS)</h1>
+            <div id="sds-form">
+                <div class="form-header">
+                    <div class="language-selector">
+                        <label for="language">Language:</label>
+                        <select id="language">
+                            <option value="vn">Tiếng Việt (VN)</option>
+                            <option value="en">English (EN)</option>
+                            <option value="cn">中文 (CN)</option>
+                        </select>
+                    </div>
+                    <div class="logo-uploader">
+                        <label for="logo">Company Logo:</label>
+                        <input type="file" id="logo" accept="image/*">
+                        <img id="logo-preview" src="#" alt="Logo Preview" style="display:none; max-width: 150px; margin-top: 10px;">
+                    </div>
+                </div>
+                <div class="sds-header">
+                    <h1 id="sds-title">TÀI LIỆU AN TOÀN HÓA CHẤT</h1>
+                    <p id="sds-subtitle">Soạn thảo theo tiêu chuẩn GHS</p>
+                </div>
+                <hr>
+                <div class="form-grid">
+                    <div>
+                        <label for="product-key">Mã Key:</label>
+                        <input type="text" id="product-key">
+                    </div>
+                    <div>
+                        <label for="product-name">Tên sản phẩm:</label>
+                        <input type="text" id="product-name">
+                    </div>
+                    <div>
+                        <label for="revision">Lần chỉnh sửa:</label>
+                        <input type="number" id="revision" value="0" readonly>
+                    </div>
+                    <div>
+                        <label for="prep-date">Ngày soạn thảo:</label>
+                        <input type="date" id="prep-date">
+                    </div>
+                    <div>
+                        <label for="revision-date">Ngày chỉnh sửa:</label>
+                        <input type="date" id="revision-date">
+                    </div>
+                     <div>
+                        <label for="requester">Requester:</label>
+                        <input type="text" id="requester">
+                    </div>
+                </div>
+                <hr>
+                <div id="sds-sections">
+                    <!-- 16 SDS sections will be generated here -->
+                </div>
+                 <div class="ghs-selection">
+                    <h3>GHS Hazard Selection</h3>
+                    <div class="h-phrase-selector">
+                        <label for="h-phrase-select">Select H-Phrases:</label>
+                        <select id="h-phrase-select" multiple size="10"></select>
+                    </div>
+                    <div class="p-phrase-display">
+                        <h4>Associated P-Phrases:</h4>
+                        <ul id="p-phrase-list"></ul>
+                    </div>
+                    <div class="pictogram-display">
+                        <h4>Associated Pictograms:</h4>
+                        <div id="pictogram-list"></div>
+                    </div>
+                </div>
+                <div class="form-actions">
+                    <button id="save-sds">Save</button>
+                    <button id="export-draft">Export Draft (PDF)</button>
+                    <button id="export-official">Export Official (PDF)</button>
+                </div>
+            </div>
         </div>
     </div>
     <script src="script.js"></script>
